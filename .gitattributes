@@ -1,0 +1,13 @@
+# Keep shell scripts and checksum files with LF line endings even on Windows clones
+# (the folder is often copied as-is to an offline Linux machine).
+*.sh            text eol=lf
+*.sha256        text eol=lf
+SHA256SUMS.txt  text eol=lf
+*.cmd           text eol=crlf
+
+# Plugin packages and their split parts are binary
+*.zip                       binary
+*.zip.[0-9][0-9][0-9]       binary
+*.jar                       binary
+*.png                       binary
+*.gif                       binary

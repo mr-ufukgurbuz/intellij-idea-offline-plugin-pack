@@ -223,6 +223,7 @@ Betik zip'leri IntelliJ'in eklenti dizinine açar. `--target` verilmezse mevcut 
 | — | GitHub Copilot (Windows x64) | 1.21.1 | 2026.1+ | `optional/github-copilot-intellij-1.21.1-261-windows-x64.zip` (2 parça: `.001`–`.002`) | ❌ internet şart |
 | — | Claude Code [Beta] | 0.1.14-beta | 2024.2+ | `optional/claude-code-jetbrains-plugin-0.1.14-beta.zip` | ❌ CLI ve API erişimi şart |
 | — | Line Profiler | 1.10.0 | 2024.2+ | `optional/pycharm-lineprofiler-1.10.0.zip` | ⚠️ Python eklentisi şart |
+| — | JFormDesigner | 8.3.1.2 | 2022.2+ | `optional/JFormDesigner-8.3.1.2-intellij-idea.zip` | ⚠️ ücretli lisans gerekir |
 
 *IntelliJ IDEA* sütunu, her eklentinin `plugin.xml` dosyasından okunan destek aralığıdır. GitToolBox en az build 261.23567 (bir 2026.1.x güncellemesi), SonarQube en az build 242.20224.300 (bir 2024.2.x güncellemesi) ister.
 
@@ -607,7 +608,7 @@ Marketplace'te ekran görüntüsü yok. Aşağıdaki görsel sonuç penceresini 
 
 ## Opsiyonel eklentiler
 
-`plugins/optional/` klasöründekiler listede seçildi ama **tamamen internetsiz ortamda işe yaramazlar** veya ek bileşen isterler. Betikler bunları yalnızca `--optional` / `-Optional` ile kurar (Copilot'un yalnızca çalışılan işletim sistemine uygun paketini); grafik kurulum programı ise ilgili kutucuk işaretlenince gösterir.
+`plugins/optional/` klasöründekiler listede seçildi ama **tamamen internetsiz ortamda işe yaramazlar**, ek bileşen isterler veya **ücretli lisans** gerektirirler. Betikler bunları yalnızca `--optional` / `-Optional` ile kurar (Copilot'un yalnızca çalışılan işletim sistemine uygun paketini); grafik kurulum programı ise ilgili kutucuk işaretlenince gösterir.
 
 ### GitHub Copilot (Linux x64 / Windows x64)
 
@@ -626,6 +627,32 @@ Marketplace'te ekran görüntüsü yok. Aşağıdaki görsel sonuç penceresini 
 
 ![Claude Code](docs/images/claude-code-1.png)
 ![Claude Code](docs/images/claude-code-2.png)
+
+### JFormDesigner
+
+**Ne işe yarar:** Ücretli, sürükle-bırak Swing arayüz tasarımcısı (Eclipse'teki WindowBuilder'a benzer). MigLayout, GroupLayout (Free Design), JGoodies FormLayout, TableLayout ve GridBagLayout desteği güçlü. Okunur Java kodu üretir ve IDE'ye özgü bir çalışma zamanı kütüphanesi gerektirmez.
+**Gereksinim:** deneme süresinden sonra FormDev Software'den **ücretli lisans**. Lisansın internetsiz etkinleştirilmesi doğrulanmadı. IntelliJ IDEA 2022.2 ve üzerinde çalışır.
+**Kullanım:** **New › JFormDesigner Form** → bir yerleşim seçin → bileşenleri paletten sürükleyin. Form kaydedilince kod ilgili `.java` dosyasına üretilir. Ayarlar: **Settings › JFormDesigner**.
+
+![JFormDesigner](docs/images/jformdesigner-1.png)
+![JFormDesigner](docs/images/jformdesigner-2.png)
+
+#### Yerleşik alternatif: Swing UI Designer (ücretsiz)
+
+IntelliJ IDEA'nın Java desteğinde sürükle-bırak Swing tasarımcısı zaten var; eklenti gerekmez.
+
+1. Bir pakete sağ tık → **New › Swing UI Designer › GUI Form**. `MyForm.form` (yerleşim) ve `MyForm.java` (bağlı sınıf) oluşur.
+2. Bileşenleri **Palette**'ten sürükleyin, **Component Tree**'de düzenleyin, özellikleri **Property Inspector**'da ayarlayın. Bir bileşene *field name* verirseniz sınıfta o adla alan oluşur.
+3. `Alt+Insert` → **Form main()** formu gösteren bir `main` metodu üretir.
+4. Maven/Gradle ile derliyorsanız: **Settings › Editor › GUI Designer → Generate GUI into: Java source code**. IntelliJ'in GridLayoutManager'ını kullanıyorsanız yerel deponuzdan `com.jetbrains.intellij.java:java-gui-forms-rt` bağımlılığını ekleyin.
+
+| | Swing UI Designer | JFormDesigner |
+|---|---|---|
+| Maliyet | Ücretsiz, IDE ile gelir | Ücretli lisans |
+| Yerleşimler | GridLayoutManager (IntelliJ), GridBag, Border, Flow… | MigLayout, GroupLayout, FormLayout, GridBag…; daha iyi hizalama araçları |
+| Üretilen kod | `.form` dosyası + `$$$setupUI$$$()`; IntelliJ yerleşimlerinde `forms_rt` ister | Düz, okunur Java |
+| Diğer IDE'ler | Yalnızca IntelliJ | Eclipse, NetBeans, IntelliJ, tek başına sürüm |
+| En uygun | Ara sıra yapılan basit ve orta düzey formlar | Çok sayıda veya karmaşık Swing ekranı |
 
 ### Line Profiler
 

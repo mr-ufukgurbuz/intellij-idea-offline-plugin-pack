@@ -17,6 +17,7 @@ e003ec0e1a89514465f36c4aa12c89fff723aa6852edc5ae6600210e132477be *plugins/ignore
 73d6df22207ecf83287a546eda726eb1c7a2405b75dd90102b7a397d8ded3b3b *plugins/intellij-csv-validator-252.56.1.zip
 6c1d677ca574021ed66070f0f2a70ad8ff443ff36460a52e8c05dc09ee3d4063 *plugins/intellij-rainbow-brackets-lite-1.3.0.zip
 46d9548d0844e3e27a9056ae54d055835e0ba2bcd88380b7f422ce915a399afb *plugins/one-dark-theme-6.2.5.zip
+79b30f672e95b9a7623c1c5a7ef55b8b68181727a7d00a0a7c1f57e8406c52be *plugins/optional/JFormDesigner-8.3.1.2-intellij-idea.zip
 bac67aaf4619ace1113dfecc3bc6aaf5c014db9c9682039ae9abcd106c338096 *plugins/optional/claude-code-jetbrains-plugin-0.1.14-beta.zip
 100ec4e98f89d9fa6ff17c06900e799794f3d002146325a335433647d031d2e2 *plugins/optional/github-copilot-intellij-1.21.1-261-linux-x64.zip.001
 34523c210df888fa6420d9de6c31c78c8d676c253873112b29c0738dcd38a49c *plugins/optional/github-copilot-intellij-1.21.1-261-linux-x64.zip.002
@@ -37,4 +38,4 @@ e6aab232a13b6844f488daa5106d1dbfe3ff2b24fa4e792a18bd4d486f704f6e *plugins/spotbu
 9203f1af681600039a316f2fa6ca9d8ce52bbe3b4253aaf7321a3dfae914ab2b *spotbugs-rules/spotbugs-4.8/sb-contrib-7.6.9.jar
 6fa340344fa433ff46c2985dab1010e8bc739f9395c983594a5240095e92abc8 *spotbugs-rules/spotbugs-4.9/findsecbugs-plugin-1.14.0.jar
 78c7106ec5f7a4fda676d39a3dc1ec38c6b542addfc8f5f871bdfdf0cdad43ee *spotbugs-rules/spotbugs-4.9/sb-contrib-7.7.4.jar
-97dd7d5b4adc46de4922ea9faf1100ccd90e3b7a942a0c398541b6d6430fb945 *plugin-installer.jar
+ec03d6ac7c0f3dbd10a8607bc55de93899d7ebfb097ceaf93ea137face7c34d5 *plugin-installer.jar

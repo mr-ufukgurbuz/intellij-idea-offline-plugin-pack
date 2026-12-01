@@ -4,7 +4,7 @@
 #
 # Usage:
 #   ./install-plugins.sh                  # install everything under plugins/
-#   ./install-plugins.sh --optional       # also install plugins/optional/
+#   ./install-plugins.sh --optional       # also install plugins/optional/ (need internet or a paid license)
 #   ./install-plugins.sh --target DIR     # set the IDE plugin directory explicitly
 #
 # Default target: the newest existing ~/.local/share/JetBrains/IntelliJIdea<version> (or IdeaIC<version>)

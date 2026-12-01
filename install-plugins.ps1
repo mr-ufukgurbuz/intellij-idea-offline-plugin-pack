@@ -4,7 +4,7 @@
 
   Usage (or run install-plugins.cmd):
     powershell -ExecutionPolicy Bypass -File install-plugins.ps1
-    powershell -ExecutionPolicy Bypass -File install-plugins.ps1 -Optional
+    powershell -ExecutionPolicy Bypass -File install-plugins.ps1 -Optional   # + plugins\optional (need internet or a paid license)
     powershell -ExecutionPolicy Bypass -File install-plugins.ps1 -Target "$env:APPDATA\JetBrains\IntelliJIdea2026.3\plugins"
 
   Default target: <newest existing %APPDATA%\JetBrains\IntelliJIdea<version> or IdeaIC<version>>\plugins,

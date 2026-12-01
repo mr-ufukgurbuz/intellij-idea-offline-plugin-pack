@@ -1171,6 +1171,64 @@
       "sha256": "46d9548d0844e3e27a9056ae54d055835e0ba2bcd88380b7f422ce915a399afb"
     },
     {
+      "id": "jformdesigner",
+      "name": {
+        "en": "JFormDesigner",
+        "tr": "JFormDesigner"
+      },
+      "version": "8.3.1.2",
+      "file": "plugins/optional/JFormDesigner-8.3.1.2-intellij-idea.zip",
+      "pluginId": "JFormDesigner",
+      "pluginVersion": "8.3.1.2",
+      "sinceBuild": "222",
+      "untilBuild": null,
+      "category": "optional",
+      "offline": "partial",
+      "recommended": false,
+      "optional": true,
+      "license": "paid",
+      "images": [
+        "docs/images/jformdesigner-1.png",
+        "docs/images/jformdesigner-2.png"
+      ],
+      "text": {
+        "en": {
+          "summary": "Commercial drag-and-drop Swing GUI designer. Strong support for MigLayout, GroupLayout (Free Design), JGoodies FormLayout, TableLayout and GridBagLayout; generates readable Java code.",
+          "why": "For applications with many or complex Swing screens: better layout tools than the built-in Swing UI Designer, clean generated code without an IDE-specific runtime library, and the same .jfd forms can be edited in Eclipse, NetBeans or the stand-alone edition.",
+          "changes": "'JFormDesigner Form' is added to the New menu; .jfd files open in a visual designer with palette, structure view and property sheet. The designer asks for a license key (an evaluation period is available).",
+          "usage": [
+            "New › JFormDesigner Form → choose a layout (e.g. MigLayout) → drag components from the palette.",
+            "Code is generated into the matching .java file when you save the form.",
+            "Settings › JFormDesigner: code generation, layout defaults, license."
+          ],
+          "requirements": [
+            "PAID: a license from FormDev Software is required after the evaluation period.",
+            "License activation without internet access was not verified.",
+            "Requires IDEA's Java component (enabled by default)."
+          ]
+        },
+        "tr": {
+          "summary": "Ücretli, sürükle-bırak Swing arayüz tasarımcısı. MigLayout, GroupLayout (Free Design), JGoodies FormLayout, TableLayout ve GridBagLayout desteği güçlü; okunur Java kodu üretir.",
+          "why": "Çok sayıda veya karmaşık Swing ekranı olan uygulamalar için: yerleşik Swing UI Designer'dan daha iyi yerleşim araçları, IDE'ye özgü çalışma zamanı kütüphanesi gerektirmeyen temiz kod; aynı .jfd formları Eclipse, NetBeans veya tek başına çalışan sürümde de düzenlenebilir.",
+          "changes": "New menüsüne 'JFormDesigner Form' eklenir; .jfd dosyaları palet, yapı görünümü ve özellik paneli olan görsel tasarımcıda açılır. Tasarımcı lisans anahtarı ister (deneme süresi var).",
+          "usage": [
+            "New › JFormDesigner Form → bir yerleşim seçin (ör. MigLayout) → bileşenleri paletten sürükleyin.",
+            "Form kaydedilince kod ilgili .java dosyasına üretilir.",
+            "Settings › JFormDesigner: kod üretimi, yerleşim varsayılanları, lisans."
+          ],
+          "requirements": [
+            "ÜCRETLİ: deneme süresinden sonra FormDev Software'den lisans gerekir.",
+            "Lisansın internetsiz etkinleştirilmesi doğrulanmadı.",
+            "IDEA'nın Java bileşeni gerekir (varsayılan olarak açıktır)."
+          ]
+        }
+      },
+      "zipRoot": "JFormDesigner",
+      "unpackedSize": 13096599,
+      "size": 10609814,
+      "sha256": "79b30f672e95b9a7623c1c5a7ef55b8b68181727a7d00a0a7c1f57e8406c52be"
+    },
+    {
       "id": "copilot-linux",
       "name": {
         "en": "GitHub Copilot (Linux x64)",
