@@ -67,6 +67,7 @@ public class PluginInstaller {
     static final class Plugin {
         String id, version, pluginVersion, pluginId, file, type, category, offline, platform, sinceBuild, untilBuild;
         String sha256;                   // SHA-256 of the complete zip (used to verify joined parts)
+        String license;                  // "paid" for commercial plugins, otherwise null
         int parts;                       // > 0: the zip is stored as <file>.001, <file>.002, ... (GitHub 100 MB limit)
         long catalogSize, catalogUnpacked;
         String catalogZipRoot;
@@ -238,7 +239,7 @@ public class PluginInstaller {
             p.id = str(m, "id"); p.version = str(m, "version"); p.pluginVersion = str(m, "pluginVersion"); p.pluginId = str(m, "pluginId");
             p.file = str(m, "file"); p.type = str(m, "type"); p.category = str(m, "category"); p.offline = str(m, "offline");
             p.platform = str(m, "platform"); p.sinceBuild = str(m, "sinceBuild"); p.untilBuild = str(m, "untilBuild");
-            p.sha256 = str(m, "sha256"); p.catalogZipRoot = str(m, "zipRoot");
+            p.sha256 = str(m, "sha256"); p.catalogZipRoot = str(m, "zipRoot"); p.license = str(m, "license");
             p.parts = num(m, "parts"); p.catalogSize = lnum(m, "size"); p.catalogUnpacked = lnum(m, "unpackedSize");
             p.name = strMap(m.get("name"));
             p.recommended = Boolean.TRUE.equals(m.get("recommended"));
@@ -727,7 +728,7 @@ public class PluginInstaller {
             public void removeUpdate(DocumentEvent e) { applyFilter(); }
             public void changedUpdate(DocumentEvent e) { applyFilter(); }
         });
-        showOptional = new JCheckBox(L("Show optional plugins that need internet", "İnternet isteyen opsiyonel eklentileri göster"), optionalVisible);
+        showOptional = new JCheckBox(L("Show optional plugins (need internet or a paid license)", "Opsiyonel eklentileri göster (internet veya ücretli lisans ister)"), optionalVisible);
         showOptional.addActionListener(a -> {
             optionalVisible = showOptional.isSelected();
             if (!optionalVisible) for (Plugin p : plugins) if (p.optional) p.selected = false;
@@ -949,6 +950,7 @@ public class PluginInstaller {
         String ot = "full".equals(p.offline) ? L("Works offline", "İnternetsiz çalışır") : "partial".equals(p.offline) ? L("Works offline with conditions", "İnternetsiz koşullu çalışır") : L("Needs internet", "İnternet ister");
         h.append(" ").append(badge(ot, oc));
         if (p.recommended) h.append(" ").append(badge(L("Recommended", "Önerilen"), "#2c6fbb"));
+        if ("paid".equals(p.license)) h.append(" ").append(badge(L("Paid license", "Ücretli lisans"), "#8e44ad"));
         Status s = p.status();
         h.append(" ").append(badge(statusText(s), String.format("#%06x", statusColor(s).getRGB() & 0xffffff)));
         h.append("</p>");
@@ -1069,6 +1071,7 @@ public class PluginInstaller {
                 warnings.add(L("The SpotBugs rule jars are selected but SpotBugs itself is neither installed nor selected. The jars are copied but cannot be used without SpotBugs.",
                         "SpotBugs kural jar'ları seçildi ama SpotBugs eklentisi ne kurulu ne de seçili. Jar'lar kopyalanır ama SpotBugs kurulmadan kullanılamaz."));
             if ("none".equals(p.offline)) warnings.add(p.name() + L(": does not work without internet access.", ": internet erişimi olmadan çalışmaz."));
+            if ("paid".equals(p.license)) warnings.add(p.name() + L(": commercial plugin; a license is required after the evaluation period.", ": ücretli eklenti; deneme süresinden sonra lisans gerekir."));
         }
         if (ideBuildForTarget == null)
             warnings.add(L("The IntelliJ IDEA version of the target directory is unknown, so compatibility was not checked.", "Hedef dizinin IntelliJ IDEA sürümü bilinmediği için uyumluluk denetlenmedi."));
@@ -1445,7 +1448,7 @@ public class PluginInstaller {
             Plugin p = visiblePlugins().get(r);
             switch (c) {
                 case 0: return p.selected;
-                case 1: return p.recommended ? p.name() + "  ★" : p.name();
+                case 1: return p.name() + (p.recommended ? "  ★" : "") + ("paid".equals(p.license) ? "  $" : "");
                 case 2: return categoryName(p.category);
                 case 3: return rangeText(p);
                 case 4: return statusText(p.status());

@@ -224,6 +224,7 @@ To stop the IDE from repeatedly trying to connect and showing warnings when ther
 | — | GitHub Copilot (Windows x64) | 1.21.1 | 2026.1+ | `optional/github-copilot-intellij-1.21.1-261-windows-x64.zip` (2 parts: `.001`–`.002`) | ❌ internet required |
 | — | Claude Code [Beta] | 0.1.14-beta | 2024.2+ | `optional/claude-code-jetbrains-plugin-0.1.14-beta.zip` | ❌ CLI and API access required |
 | — | Line Profiler | 1.10.0 | 2024.2+ | `optional/pycharm-lineprofiler-1.10.0.zip` | ⚠️ Python plugin required |
+| — | JFormDesigner | 8.3.1.2 | 2022.2+ | `optional/JFormDesigner-8.3.1.2-intellij-idea.zip` | ⚠️ paid license required |
 
 The *IntelliJ IDEA* column is each plugin's supported range, read from its `plugin.xml`. GitToolBox needs at least build 261.23567 (a 2026.1.x update) and SonarQube at least build 242.20224.300 (a 2024.2.x update).
 
@@ -608,7 +609,7 @@ Minimal example ruleset (`pmd-rules.xml`):
 
 ## Optional plugins
 
-The plugins in `plugins/optional/` were selected, but they **do not work in a fully offline environment** or need extra components. The scripts install them only with `--optional` / `-Optional` (and only the Copilot package for the current OS); the graphical installer shows them only when the corresponding checkbox is ticked.
+The plugins in `plugins/optional/` were selected, but they **do not work in a fully offline environment**, need extra components or need a **paid license**. The scripts install them only with `--optional` / `-Optional` (and only the Copilot package for the current OS); the graphical installer shows them only when the corresponding checkbox is ticked.
 
 ### GitHub Copilot (Linux x64 / Windows x64)
 
@@ -627,6 +628,32 @@ The plugins in `plugins/optional/` were selected, but they **do not work in a fu
 
 ![Claude Code](docs/images/claude-code-1.png)
 ![Claude Code](docs/images/claude-code-2.png)
+
+### JFormDesigner
+
+**What it does:** Commercial drag-and-drop Swing GUI designer (similar to Eclipse's WindowBuilder). Strong support for MigLayout, GroupLayout (Free Design), JGoodies FormLayout, TableLayout and GridBagLayout. It generates readable Java code and does not need an IDE-specific runtime library.
+**Requirements:** a **paid license** from FormDev Software after the evaluation period. License activation without internet access was not verified. Works with IntelliJ IDEA 2022.2 and later.
+**Usage:** **New › JFormDesigner Form** → choose a layout → drag components from the palette. Saving the form generates the code in the matching `.java` file. Settings: **Settings › JFormDesigner**.
+
+![JFormDesigner](docs/images/jformdesigner-1.png)
+![JFormDesigner](docs/images/jformdesigner-2.png)
+
+#### Built-in alternative: Swing UI Designer (free)
+
+IntelliJ IDEA already ships a drag-and-drop Swing designer in its Java support; no plugin is needed.
+
+1. Right click a package → **New › Swing UI Designer › GUI Form**. This creates `MyForm.form` (layout) and `MyForm.java` (bound class).
+2. Drag components from the **Palette**, arrange them in the **Component Tree**, set properties in the **Property Inspector**. Give a component a *field name* to get a field in the class.
+3. `Alt+Insert` → **Form main()** generates a `main` method that shows the form.
+4. If you build with Maven/Gradle: **Settings › Editor › GUI Designer → Generate GUI into: Java source code**, and add the `com.jetbrains.intellij.java:java-gui-forms-rt` dependency (from your local repository) when you use IntelliJ's GridLayoutManager.
+
+| | Swing UI Designer | JFormDesigner |
+|---|---|---|
+| Cost | Free, built in | Paid license |
+| Layouts | GridLayoutManager (IntelliJ), GridBag, Border, Flow… | MigLayout, GroupLayout, FormLayout, GridBag… with better alignment tools |
+| Generated code | `.form` file + `$$$setupUI$$$()`; needs `forms_rt` with IntelliJ layouts | Plain, readable Java |
+| Other IDEs | IntelliJ only | Eclipse, NetBeans, IntelliJ, stand-alone |
+| Best for | Occasional, simple and medium forms | Many or complex Swing screens |
 
 ### Line Profiler
 
